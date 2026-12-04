@@ -1,0 +1,3 @@
+using Microsoft.AspNetCore.Mvc;using Microsoft.EntityFrameworkCore;using LeadFlow.Web.Data;using LeadFlow.Web.Models;
+namespace LeadFlow.Web.Controllers;
+public class LeadsController(LeadFlowDbContext db):Controller{public async Task<IActionResult> Index(string? term,string? stage){var q=db.Leads.AsNoTracking();if(!string.IsNullOrWhiteSpace(term))q=q.Where(x=>x.Name.Contains(term)||x.Company.Contains(term)||x.Email.Contains(term));if(!string.IsNullOrWhiteSpace(stage))q=q.Where(x=>x.Stage==stage);return Content($"LeadFlow demo. Matching leads: {await q.CountAsync()}.");}}
