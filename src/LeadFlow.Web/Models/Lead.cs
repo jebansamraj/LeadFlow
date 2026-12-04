@@ -1,0 +1,3 @@
+using System.ComponentModel.DataAnnotations;
+namespace LeadFlow.Web.Models;
+public class Lead{public int Id{get;set;}[Required,StringLength(120)]public string Name{get;set;}="";[Required,EmailAddress,StringLength(180)]public string Email{get;set;}="";[StringLength(120)]public string Company{get;set;}="";[Required]public string Stage{get;set;}="New";[Range(0,999999999)]public decimal ExpectedValue{get;set;}public DateTime? NextFollowUpUtc{get;set;}public DateTime CreatedUtc{get;set;}=DateTime.UtcNow;}
